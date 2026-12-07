@@ -299,7 +299,7 @@ function Slot({ r, canLeave, busy, onLeave }: { r: MySlot; canLeave: boolean; bu
           {waiting ? `Wachtlijst · plaats ${r.waiting_position ?? "?"}` : "Je hebt een plaats"}
         </p>
         {ev?.status === "live" && !waiting && (
-          <p className="mt-1 text-sm font-semibold text-red-hot">Nu live! De game room komt in een volgende update.</p>
+          <Link to={`/room/${r.event_id}`} className="btn btn-primary btn-sm mt-2" data-testid={`room-link-${r.event_id}`}>Nu live: naar de game room</Link>
         )}
       </div>
       {canLeave && !finished && (

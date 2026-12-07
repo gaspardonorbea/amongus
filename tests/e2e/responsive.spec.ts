@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { createEvent, deleteEvents, registerHttp, uniq } from "../integration/helpers";
 
 const WIDTHS = [360, 390, 768, 1024, 1440];
-const PAGES = ["/", "/register", "/crew", "/rejoin", "/me"];
+const PAGES = ["/", "/register", "/crew", "/rejoin", "/me", "/room"];
 
 let ev = "";
 let link = "";
@@ -18,7 +18,7 @@ for (const width of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
     for (const path of PAGES) {
-      await page.goto(path === "/me" ? link : path);
+      await page.goto(path === "/me" ? link : path === "/room" ? `/room/${ev}` : path);
       await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, `${path} overflows by ${overflow}px at ${width}px`).toBeLessThanOrEqual(0);

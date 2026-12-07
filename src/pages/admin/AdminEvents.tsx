@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { useOutletContext } from "react-router";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Link, useOutletContext } from "react-router";
+import { Headphones, Pencil, Plus, Trash2 } from "lucide-react";
 import { useAdminData } from "../../hooks/AdminData";
 import { staffSupabase as sb } from "../../lib/supabase";
 import type { EventRow, EventStatus } from "../../lib/types";
@@ -75,12 +75,15 @@ export function AdminEvents() {
                     Inschrijvingen {e.registration_open ? "open" : "dicht"} · {e.capacity_enabled ? `max ${e.capacity} plaatsen` : "geen maximum"}
                   </p>
                 </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link to={`/room/${e.id}`} className="btn btn-cyan btn-sm" data-testid={`open-room-${e.id}`}><Headphones size={16} aria-hidden /> Game room</Link>
                 {isAdmin && (
-                  <div className="flex gap-2">
+                  <>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditing(e.id)}><Pencil size={16} aria-hidden /> Aanpassen</button>
                     <DeleteEvent e={e} count={registrations.filter((r) => r.event_id === e.id).length} />
-                  </div>
+                  </>
                 )}
+                </div>
               </li>
             ),
           )}

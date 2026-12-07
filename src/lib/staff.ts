@@ -51,13 +51,18 @@ export async function signIn(email: string, password: string): Promise<string | 
 export const signOut = () => staffSupabase.auth.signOut();
 
 /** Calls the admin Edge Function with the staff member's JWT. */
-export async function adminCall<T>(body: Record<string, unknown>): Promise<T> {
+export function adminCall<T>(body: Record<string, unknown>): Promise<T> {
+  return staffCall<T>("admin", body);
+}
+
+/** Calls a staff-only Edge Function with the staff member's JWT. */
+export async function staffCall<T>(fn: string, body: Record<string, unknown>): Promise<T> {
   const { data } = await staffSupabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new ApiError(401, "not_staff", "Je bent niet meer ingelogd.");
   let res: Response;
   try {
-    res = await fetch(`${FUNCTIONS_URL}/admin`, {
+    res = await fetch(`${FUNCTIONS_URL}/${fn}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

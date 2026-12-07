@@ -456,7 +456,10 @@
     "rejoin": { "verify_jwt": false },
     "whoami": { "verify_jwt": false },
     "moments": { "verify_jwt": false },
-    "admin": { "verify_jwt": true }
+    "admin": { "verify_jwt": true },
+    "voice-token": { "verify_jwt": false },
+    "voice-mode": { "verify_jwt": true },
+    "voice-moderate": { "verify_jwt": true }
   },
 
   "edge_runtime": {

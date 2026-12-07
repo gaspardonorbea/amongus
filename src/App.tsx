@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { LiveDataProvider } from "./hooks/LiveData";
 import { Layout } from "./components/Layout";
@@ -12,6 +13,10 @@ import { AdminOverview } from "./pages/admin/AdminOverview";
 import { AdminEvents } from "./pages/admin/AdminEvents";
 import { AdminParticipants } from "./pages/admin/AdminParticipants";
 import { AdminAnnouncements } from "./pages/admin/AdminAnnouncements";
+
+// The voice client (LiveKit) is large: only load it for the game room.
+const RoomPage = lazy(() => import("./pages/RoomPage").then((m) => ({ default: m.RoomPage })));
+const roomFallback = <div className="mx-auto max-w-5xl px-4 py-10"><div className="card h-64 animate-pulse" aria-busy="true" aria-label="Laden" /></div>;
 
 export default function App() {
   return (
@@ -30,6 +35,7 @@ export default function App() {
             <Route path="me" element={<MePage />} />
             <Route path="rejoin" element={<RejoinPage />} />
             <Route path="crew" element={<CrewPage />} />
+            <Route path="room/:eventId" element={<Suspense fallback={roomFallback}><RoomPage /></Suspense>} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

@@ -336,3 +336,15 @@
     display: none;
   }
 }
+
+/* Emergency meeting: a slow red pulse, still readable. */
+@keyframes emergency-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 59 59 / 0.55); }
+  50% { box-shadow: 0 0 0 10px rgb(255 59 59 / 0); }
+}
+.emergency-glow {
+  animation: emergency-pulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .emergency-glow { animation: none; }
+}
