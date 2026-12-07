@@ -125,6 +125,7 @@ export function Layout() {
               <li><Link className="hover:text-ink" to="/me">Mijn inschrijving</Link></li>
               <li><Link className="hover:text-ink" to="/rejoin">Terug binnen op een ander toestel</Link></li>
               <li><Link className="hover:text-ink" to="/#faq">FAQ</Link></li>
+              <li><Link className="hover:text-ink" to="/admin">Beheer</Link></li>
             </ul>
           </div>
         </div>
