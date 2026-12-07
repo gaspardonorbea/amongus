@@ -214,6 +214,20 @@ Function secrets. Full steps will be added in phase 3.
 
 ### 4. Static hosting
 
+**GitHub Pages (used for the live site).** `.github/workflows/deploy.yml` builds and
+publishes on every push to `main`.
+
+1. Repo Settings → Pages → Source: **GitHub Actions** (one time).
+2. The workflow sets `VITE_BASE=/<repo>/` because project pages live in a sub-path.
+   For a custom domain, add a repository variable `VITE_BASE` with the value `/`.
+3. `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` default to the live project in the
+   workflow (both are public values). Override them with repository variables of the same
+   name to point at another project.
+4. Unknown paths are served by `404.html` (a copy of `index.html`), so deep links such as
+   `/me` work after a refresh.
+
+**Any other static host:**
+
 - Build command `npm run build`, output folder `dist`.
 - Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host's environment settings.
 - SPA routing fallbacks are included: `vercel.json` for Vercel and `public/_redirects` for

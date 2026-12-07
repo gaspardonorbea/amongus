@@ -98,8 +98,7 @@ export function HomePage() {
               ) : (
                 <>
                   <span className="font-bold text-ink">{total}</span>{" "}
-                  {total === 1 ? "crewmate heeft zich" : "crewmates hebben zich"} ingeschreven
-    .
+                  {total === 1 ? "crewmate heeft zich" : "crewmates hebben zich"} ingeschreven.
                 </>
               )}
             </p>
