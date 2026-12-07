@@ -1,0 +1,51 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# Enable once: repo Settings -> Pages -> Source: GitHub Actions.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Public values only (the anon key is meant to be public; RLS protects the data).
+      # Override them with repository variables of the same name if you move projects.
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://bexuiosjhajlmoildfre.supabase.co' }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJleHVpb3NqaGFqbG1vaWxkZnJlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTc0MDIsImV4cCI6MjExMjIzMzQwMn0.KVlHKNJu8ClvEfITAyzBEfkm3aI4R0tnV1vOdqFnfVE' }}
+      # Project pages live under /<repo>/. Set the variable to "/" for a custom domain.
+      VITE_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Single-page app: unknown paths must load the app instead of a GitHub 404.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
